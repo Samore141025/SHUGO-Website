@@ -1,0 +1,118 @@
+.footer {
+  position: relative;
+  z-index: var(--z-base);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  margin-top: var(--space-6);
+}
+
+.ledgerStrip {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-code);
+  padding: 8px 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ledgerBadge {
+  flex-shrink: 0;
+  margin-left: var(--space-4);
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--sem-uncertain);
+  background: var(--sem-uncertain-bg);
+  color: var(--sem-uncertain-text);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.ledgerTrackWrap {
+  overflow: hidden;
+  flex: 1;
+}
+
+.ledgerTrack {
+  display: flex;
+  gap: 48px;
+  width: max-content;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-soft);
+  animation: shugo-marquee 38s linear infinite;
+}
+
+.ledgerStrip:hover .ledgerTrack {
+  animation-play-state: paused;
+}
+
+@keyframes shugo-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ledgerTrack {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    gap: 16px;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+  padding: var(--space-6) 0;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.colTitle {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--primary);
+  margin-bottom: var(--space-3);
+}
+
+.linkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: var(--text-sm);
+}
+
+.bottom {
+  border-top: 1px solid var(--border);
+  padding: var(--space-3) 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-soft);
+}

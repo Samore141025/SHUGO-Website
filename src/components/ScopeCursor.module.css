@@ -1,0 +1,109 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-cursor);
+}
+
+/* Crisp Cyber-Blade Arrow at exact pointer tip (0,0) */
+.blade {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.bladeSvg {
+  width: 20px;
+  height: 20px;
+  filter: drop-shadow(0 0 6px var(--primary));
+  transition: transform 120ms var(--ease-out);
+}
+
+.blade[data-pressed='1'] .bladeSvg {
+  transform: scale(0.82);
+}
+
+.blade[data-mode='input'] .bladeSvg {
+  transform: rotate(-35deg) scale(0.92);
+}
+
+/* Smooth trailing orbital energy ring */
+.halo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 50%;
+  border: 1.5px solid var(--cursor-ring);
+  will-change: transform;
+  opacity: 0;
+  transition:
+    width 160ms var(--ease-out),
+    height 160ms var(--ease-out),
+    margin 160ms var(--ease-out),
+    border-color 140ms ease,
+    background-color 140ms ease,
+    border-radius 140ms ease,
+    opacity 120ms ease;
+}
+
+.halo[data-mode='lock'] {
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+  border-color: var(--primary);
+  background-color: var(--primary-soft);
+  box-shadow: 0 0 14px var(--primary-soft);
+}
+
+.halo[data-mode='inspect'] {
+  width: 38px;
+  height: 38px;
+  margin-left: -19px;
+  margin-top: -19px;
+  border-radius: 10px;
+  border-color: var(--primary);
+}
+
+.halo[data-mode='input'] {
+  width: 14px;
+  height: 28px;
+  margin-left: -7px;
+  margin-top: -14px;
+  border-radius: 4px;
+  border-color: var(--primary);
+}
+
+.halo[data-pressed='1'] {
+  transform-origin: center;
+  border-color: var(--sem-verified);
+  background-color: var(--sem-verified-bg);
+}
+
+.tag {
+  position: absolute;
+  left: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}

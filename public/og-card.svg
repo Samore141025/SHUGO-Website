@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#03122B"/>
+      <stop offset="100%" stop-color="#061D3F"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0077B6"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+  <g stroke="#2AA6E0" stroke-opacity="0.12" stroke-width="1">
+    <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M0 540H1200"/>
+    <path d="M120 0V630M240 0V630M360 0V630M480 0V630M600 0V630M720 0V630M840 0V630M960 0V630M1080 0V630"/>
+  </g>
+  <rect x="72" y="72" width="1056" height="486" rx="20" fill="none" stroke="url(#accent)" stroke-width="2" stroke-opacity="0.5"/>
+  <text x="120" y="160" fill="#38BDF8" font-family="monospace" font-size="24" font-weight="700" letter-spacing="4">AUTONOMOUS BLUE TEAM VIRTUAL SOC</text>
+  <text x="120" y="270" fill="#E6F1FF" font-family="monospace" font-size="96" font-weight="700" letter-spacing="10">SHUGO</text>
+  <text x="120" y="340" fill="#A9C5E8" font-family="sans-serif" font-size="32">Safe Automation. Secure Automation.</text>
+  <rect x="120" y="390" width="840" height="64" rx="10" fill="#020D20" stroke="#2AA6E0" stroke-opacity="0.45"/>
+  <text x="148" y="430" fill="#38BDF8" font-family="monospace" font-size="24">$ shugo verify --trust-nothing --closed-loop</text>
+  <text x="120" y="510" fill="#7EA3CF" font-family="monospace" font-size="20">Agreeing agents are not independent confirmation. An API success is not containment.</text>
+</svg>
