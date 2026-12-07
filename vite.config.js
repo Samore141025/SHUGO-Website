@@ -5,19 +5,14 @@ function resolveSiteOrigin() {
   const explicit = process.env.VITE_SITE_URL?.trim();
   if (explicit) return explicit.replace(/\/+$/, '');
 
-  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  if (vercelProd) return `https://${vercelProd.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
-
-  const vercelUrl = process.env.VERCEL_URL?.trim();
-  if (vercelUrl) return `https://${vercelUrl.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
-
   const cfUrl = process.env.CF_PAGES_URL?.trim();
   if (cfUrl) return cfUrl.replace(/\/+$/, '');
 
   const netlifyUrl = process.env.URL?.trim();
   if (netlifyUrl) return netlifyUrl.replace(/\/+$/, '');
 
-  return 'https://shugo.vercel.app';
+  // Primary live Vercel alias (override anytime via VITE_SITE_URL for a custom domain)
+  return 'https://shugo-website.vercel.app';
 }
 
 const ROUTES = [
@@ -33,16 +28,22 @@ const ROUTES = [
 
 /**
  * Generates domain-accurate robots.txt and sitemap.xml during every build
- * using VITE_SITE_URL or automatic Vercel/Cloudflare/Netlify environment URLs.
+ * and injects optional Google Search Console verification tag from VITE_GOOGLE_SITE_VERIFICATION.
  */
 function shugoSeoPlugin() {
   const origin = resolveSiteOrigin();
+  const googleVerify = process.env.VITE_GOOGLE_SITE_VERIFICATION?.trim();
   const today = new Date().toISOString().split('T')[0];
 
   return {
     name: 'shugo-seo-generator',
     transformIndexHtml(html) {
-      return html.replace(/__SITE_ORIGIN__/g, origin);
+      const verifyTag = googleVerify
+        ? `<meta name="google-site-verification" content="${googleVerify}" />`
+        : '';
+      return html
+        .replace(/__SITE_ORIGIN__/g, origin)
+        .replace('<!-- __GOOGLE_SITE_VERIFICATION__ -->', verifyTag);
     },
     generateBundle() {
       const robots = `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`;
